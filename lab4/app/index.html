@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розбір замовлень — локальна модель</title>
+<link rel="stylesheet" href="style.css">
+<!--
+  Сторінку треба відкривати через локальний вебсервер, а не з диска (інакше браузер заблокує запити до Ollama):
+      python -m http.server 8000 --bind 127.0.0.1      (у цій теці)
+      http://127.0.0.1:8000/
+  Докладніше — у README.md.
+-->
+</head>
+<body>
+<main>
+  <h1>Розбір замовлень</h1>
+  <p class="lead">Вставте лист клієнта — локальна модель витягне з нього позиції замовлення, дату й адресу доставки.
+    Дані нікуди не надсилаються: модель працює на цьому компʼютері.</p>
+
+  <details id="settingsBox">
+    <summary>Налаштування</summary>
+    <div class="grid">
+      <label>Адреса API (OpenAI-сумісна) <input id="baseUrl"></label>
+      <label>Модель <input id="model" list="modelList"><datalist id="modelList"></datalist></label>
+      <label>Temperature <input id="temperature" type="number" min="0" max="2" step="0.1"></label>
+      <label>Макс. токенів відповіді <input id="maxTokens" type="number" min="50" step="50"></label>
+      <label>Таймаут, с <input id="timeoutS" type="number" min="5" step="5"></label>
+      <label class="check"><input id="noThink" type="checkbox"> вимкнути міркування (reasoning_effort: none)</label>
+    </div>
+    <p class="hint">Параметри пояснено в README.md. Довжина контексту задається на сервері (OLLAMA_CONTEXT_LENGTH), бо в OpenAI-сумісному API такого параметра немає.</p>
+    <p><button type="button" id="resetSettings" class="secondary">Скинути до стандартних</button></p>
+  </details>
+
+  <form id="form">
+    <div class="row">
+      <label for="email" class="label">Лист клієнта</label>
+      <select id="examples"><option value="">Вставити приклад…</option></select>
+    </div>
+    <textarea id="email" rows="9" placeholder="Наприклад: Добрий день! На пʼятницю прошу 20 упаковок води Моршинська 1,5 л…"></textarea>
+    <div class="row">
+      <span id="counter" class="hint"></span>
+      <span>
+        <button type="submit" id="run">Розібрати</button>
+        <button type="button" id="stop" class="secondary" disabled>Зупинити</button>
+      </span>
+    </div>
+  </form>
+
+  <div id="status" class="status" hidden></div>
+  <details id="rawBox" hidden>
+    <summary>Відповідь моделі (сирий JSON, стрімінгом)</summary>
+    <pre id="raw"></pre>
+  </details>
+
+  <section id="result" hidden>
+    <h2>Замовлення</h2>
+    <table class="meta">
+      <tr><th>Клієнт</th><td id="customer"></td></tr>
+      <tr><th>Дата доставки</th><td id="deliveryDate"></td></tr>
+      <tr><th>Адреса</th><td id="deliveryAddress"></td></tr>
+      <tr><th>Примітки</th><td id="notes"></td></tr>
+    </table>
+    <table class="items">
+      <thead><tr><th>№</th><th>Товар</th><th>Кількість</th><th>Од.</th></tr></thead>
+      <tbody id="items"></tbody>
+    </table>
+    <p id="checkNote" class="hint" hidden>⚠ — у назві є слова, яких немає в листі. Модель могла спотворити назву, перевірте її за листом.</p>
+    <p>
+      <button type="button" id="csv">Завантажити CSV</button>
+      <button type="button" id="copy" class="secondary">Скопіювати JSON</button>
+    </p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

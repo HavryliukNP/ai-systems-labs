@@ -1,0 +1,303 @@
+{
+  "label": "q4_only",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "prompt": "order_prompt.json",
+  "date_check": false,
+  "base_url": "http://127.0.0.1:11434/v1",
+  "today": "2026-12-07",
+  "max_tokens": 800,
+  "passed": 8,
+  "total": 10,
+  "note": "Оцінки перераховано остаточною функцією `score()` (вона перевіряє ще й дату доставки, коли в листі її немає); відповіді моделі й час — з первинного запуску скриптом `tools/step2_measure.ps1`.",
+  "results": [
+    {
+      "id": 1,
+      "title": "Просте замовлення українською з датою й адресою",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 3.08,
+      "completion_tokens": 140,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Магазин «Добрий кошик»",
+        "delivery_address": "Житомир, вул. Київська 15",
+        "delivery_date": "2026-12-11",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Вода мінеральна Моршинська 1,5 л",
+            "quantity": 20,
+            "unit": "уп"
+          },
+          {
+            "product": "Сік апельсиновий Sandora 1 л",
+            "quantity": 12,
+            "unit": "шт"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 2,
+      "title": "Кількості словами",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 2.16,
+      "completion_tokens": 108,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "кафе «Ріпка»",
+        "delivery_address": null,
+        "delivery_date": null,
+        "is_order": true,
+        "items": [
+          {
+            "product": "Пів Львівське 1715 0,5",
+            "quantity": 2,
+            "unit": "ящ"
+          },
+          {
+            "product": "Мінералка Боржомі 0,5",
+            "quantity": 5,
+            "unit": "уп"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 3,
+      "title": "Лист польською, палети",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 2.4,
+      "completion_tokens": 125,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Anna Nowak",
+        "delivery_address": "Warszawa, ul. Marszałkowska 10",
+        "delivery_date": "2026-12-16",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Вода Cisowianka 1,5 л негазована",
+            "quantity": 3,
+            "unit": "пал"
+          },
+          {
+            "product": "Сок Tymbark яблоко 1 л",
+            "quantity": 40,
+            "unit": "шт"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 4,
+      "title": "Не замовлення: запит прайсу",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 1.73,
+      "completion_tokens": 86,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Ігор, ФОП Ковальчук",
+        "delivery_address": null,
+        "delivery_date": null,
+        "is_order": false,
+        "items": [],
+        "notes": "Чи можете надіслати актуальний прайс на соки й нектари? Плануємо замовлення на наступному тижні."
+      },
+      "error": null
+    },
+    {
+      "id": 5,
+      "title": "Зміна позиції в тому самому листі",
+      "passed": false,
+      "details": "немає спрайт 12 шт; зайва позиція: Спрейт 0,5 12 шт",
+      "seconds": 2.13,
+      "completion_tokens": 107,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Супермаркет «Лан»",
+        "delivery_address": null,
+        "delivery_date": "2026-12-08",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Кока-кола 0,5",
+            "quantity": 24,
+            "unit": "шт"
+          },
+          {
+            "product": "Спрейт 0,5",
+            "quantity": 12,
+            "unit": "шт"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 6,
+      "title": "Ящики по N пляшок — не перемножувати",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 2.23,
+      "completion_tokens": 113,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Бар «Причал»",
+        "delivery_address": null,
+        "delivery_date": null,
+        "is_order": true,
+        "items": [
+          {
+            "product": "Пиво Оболонь Світле 0,5 л",
+            "quantity": 3,
+            "unit": "ящ"
+          },
+          {
+            "product": "Пиво Оболонь Бірмікс лимон 0,5 л",
+            "quantity": 1,
+            "unit": "ящ"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 7,
+      "title": "Лист російською, кілограми",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 2.34,
+      "completion_tokens": 121,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "Кофейня «Зерно»",
+        "delivery_address": "Киев, ул. Саксаганского ",
+        "delivery_date": "2026-12-15",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Чай Greenfield Golden Ceylon",
+            "quantity": 10,
+            "unit": "уп"
+          },
+          {
+            "product": "Кофейн Jacobs Barista в зернах",
+            "quantity": 5,
+            "unit": "кг"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 8,
+      "title": "Сторонні числа: телефон, рахунок, дата оплати",
+      "passed": false,
+      "details": "дата доставки 2026-12-09, очікувалась None",
+      "seconds": 2.03,
+      "completion_tokens": 104,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "ТОВ «Альфа-Трейд»",
+        "delivery_address": null,
+        "delivery_date": "2026-12-09",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Сироп Monin ваніль 0,7 л",
+            "quantity": 6,
+            "unit": "шт"
+          }
+        ],
+        "notes": "додайте, будь ласка, до наступної поставки"
+      },
+      "error": null
+    },
+    {
+      "id": 9,
+      "title": "Список із пʼяти позицій",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 4.13,
+      "completion_tokens": 218,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "кафе «Ранок»",
+        "delivery_address": null,
+        "delivery_date": "2026-12-10",
+        "is_order": true,
+        "items": [
+          {
+            "product": "молоко Галичина 2,5% 0,9 л",
+            "quantity": 30,
+            "unit": "шт"
+          },
+          {
+            "product": "кефір Галичина 1% 0,9 л",
+            "quantity": 15,
+            "unit": "шт"
+          },
+          {
+            "product": "вершки 10% 0,2 л",
+            "quantity": 20,
+            "unit": "шт"
+          },
+          {
+            "product": "сметана 15% 350 г",
+            "quantity": 25,
+            "unit": "шт"
+          },
+          {
+            "product": "масло вершкове 72,5% 200 г",
+            "quantity": 10,
+            "unit": "шт"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    },
+    {
+      "id": 10,
+      "title": "Лист англійською",
+      "passed": true,
+      "details": "усе збігається",
+      "seconds": 2.01,
+      "completion_tokens": 103,
+      "finish_reason": "stop",
+      "answer": {
+        "customer": "FreshMart purchasing team",
+        "delivery_address": "Warsaw warehouse",
+        "delivery_date": "2026-12-18",
+        "is_order": true,
+        "items": [
+          {
+            "product": "Coca-Cola 0.33 L cans",
+            "quantity": 2,
+            "unit": "пал"
+          },
+          {
+            "product": "Pepsi 1.5 L",
+            "quantity": 15,
+            "unit": "уп"
+          }
+        ],
+        "notes": null
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+[
+  {
+    "id": 1,
+    "title": "Просте замовлення українською з датою й адресою",
+    "email": "Добрий день! Прошу на пʼятницю 11.12 воду мінеральну Моршинська 1,5 л — 20 упаковок і сік апельсиновий Sandora 1 л — 12 шт. Доставка: Житомир, вул. Київська 15. Магазин «Добрий кошик», Олена.",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-11",
+      "items": [
+        {
+          "key": [
+            "моршин"
+          ],
+          "quantity": 20,
+          "unit": "уп"
+        },
+        {
+          "key": [
+            "sandora",
+            "сандора"
+          ],
+          "quantity": 12,
+          "unit": "шт"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "title": "Кількості словами",
+    "email": "Привіт! Привезіть, будь ласка, два ящики пива Львівське 1715 0,5 і пʼять упаковок мінералки Боржомі 0,5. Дякую, кафе «Ріпка».",
+    "expected": {
+      "is_order": true,
+      "delivery_date": null,
+      "items": [
+        {
+          "key": [
+            "львів"
+          ],
+          "quantity": 2,
+          "unit": "ящ"
+        },
+        {
+          "key": [
+            "боржом"
+          ],
+          "quantity": 5,
+          "unit": "уп"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "title": "Лист польською, палети",
+    "email": "Dzień dobry, proszę o 3 palety wody Cisowianka 1,5 l niegazowana oraz 40 sztuk soku Tymbark jabłko 1 l. Dostawa 16.12 do sklepu Społem, ul. Marszałkowska 10, Warszawa. Pozdrawiam, Anna Nowak",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-16",
+      "items": [
+        {
+          "key": [
+            "cisowianka"
+          ],
+          "quantity": 3,
+          "unit": "пал"
+        },
+        {
+          "key": [
+            "tymbark"
+          ],
+          "quantity": 40,
+          "unit": "шт"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "title": "Не замовлення: запит прайсу",
+    "email": "Доброго дня! Чи можете надіслати актуальний прайс на соки й нектари? Плануємо замовлення на наступному тижні. Дякую, Ігор, ФОП Ковальчук.",
+    "expected": {
+      "is_order": false,
+      "delivery_date": null,
+      "items": []
+    }
+  },
+  {
+    "id": 5,
+    "title": "Зміна позиції в тому самому листі",
+    "email": "Замовлення на завтра: кока-кола 0,5 — 24 шт, фанта апельсин 0,5 — 24 шт. Ой, фанту не треба, замініть на спрайт 0,5 — 12 шт. Супермаркет «Лан».",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-08",
+      "items": [
+        {
+          "key": [
+            "кока",
+            "coca"
+          ],
+          "quantity": 24,
+          "unit": "шт"
+        },
+        {
+          "key": [
+            "спрайт",
+            "sprite"
+          ],
+          "quantity": 12,
+          "unit": "шт"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "title": "Ящики по N пляшок — не перемножувати",
+    "email": "Потрібно 3 ящики по 20 пляшок пива Оболонь Світле 0,5 л і 1 ящик Оболонь Бірмікс лимон 0,5 л. Бар «Причал».",
+    "expected": {
+      "is_order": true,
+      "delivery_date": null,
+      "items": [
+        {
+          "key": [
+            "світле"
+          ],
+          "quantity": 3,
+          "unit": "ящ"
+        },
+        {
+          "key": [
+            "бірмікс",
+            "бирмикс"
+          ],
+          "quantity": 1,
+          "unit": "ящ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "title": "Лист російською, кілограми",
+    "email": "Здравствуйте! Закажите нам, пожалуйста, 10 коробок чая Greenfield Golden Ceylon и 5 кг кофе Jacobs Barista в зернах. Доставка 15.12. Кофейня «Зерно», Киев, ул. Саксаганского 40.",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-15",
+      "items": [
+        {
+          "key": [
+            "greenfield"
+          ],
+          "quantity": 10,
+          "unit": "уп"
+        },
+        {
+          "key": [
+            "jacobs"
+          ],
+          "quantity": 5,
+          "unit": "кг"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "title": "Сторонні числа: телефон, рахунок, дата оплати",
+    "email": "ТОВ «Альфа-Трейд», тел. +380 67 123 45 67. По рахунку №452 від 01.12 оплатимо 09.12. І додайте, будь ласка, до наступної поставки 6 шт сиропу Monin ваніль 0,7 л.",
+    "expected": {
+      "is_order": true,
+      "delivery_date": null,
+      "items": [
+        {
+          "key": [
+            "monin"
+          ],
+          "quantity": 6,
+          "unit": "шт"
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "title": "Список із пʼяти позицій",
+    "email": "Доброго ранку! Замовлення для кафе «Ранок» на 10.12:\n- молоко Галичина 2,5% 0,9 л – 30 шт\n- кефір Галичина 1% 0,9 л – 15 шт\n- вершки 10% 0,2 л – 20 шт\n- сметана 15% 350 г – 25 шт\n- масло вершкове 72,5% 200 г – 10 шт\nДякую!",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-10",
+      "items": [
+        {
+          "key": [
+            "молоко"
+          ],
+          "quantity": 30,
+          "unit": "шт"
+        },
+        {
+          "key": [
+            "кефір"
+          ],
+          "quantity": 15,
+          "unit": "шт"
+        },
+        {
+          "key": [
+            "вершки"
+          ],
+          "quantity": 20,
+          "unit": "шт"
+        },
+        {
+          "key": [
+            "сметана"
+          ],
+          "quantity": 25,
+          "unit": "шт"
+        },
+        {
+          "key": [
+            "масло"
+          ],
+          "quantity": 10,
+          "unit": "шт"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "title": "Лист англійською",
+    "email": "Hi, please deliver 2 pallets of Coca-Cola 0.33 L cans and 15 packs of Pepsi 1.5 L to our Warsaw warehouse on 2026-12-18. Thanks, FreshMart purchasing team.",
+    "expected": {
+      "is_order": true,
+      "delivery_date": "2026-12-18",
+      "items": [
+        {
+          "key": [
+            "coca",
+            "кока"
+          ],
+          "quantity": 2,
+          "unit": "пал"
+        },
+        {
+          "key": [
+            "pepsi",
+            "пепсі"
+          ],
+          "quantity": 15,
+          "unit": "уп"
+        }
+      ]
+    }
+  }
+]
