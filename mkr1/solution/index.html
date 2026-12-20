@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звірка проформи із замовленням</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Звірка проформи із замовленням</h1>
+  <p class="sub">PDF із Symfonia (Zamówienie obce / Proforma Invoice) ↔ Excel із замовленням клієнта. Модель працює локально, файли нікуди не надсилаються.</p>
+</header>
+
+<main>
+  <section class="inputs">
+    <div class="file">
+      <span class="lbl">Проформа (PDF)</span>
+      <label class="btn">Вибрати PDF<input type="file" id="pdfFile" accept=".pdf,application/pdf" hidden></label>
+      <span class="fname" id="pdfName">не вибрано</span>
+    </div>
+    <div class="file">
+      <span class="lbl">Замовлення (Excel)</span>
+      <label class="btn">Вибрати Excel<input type="file" id="xlsxFile" accept=".xlsx,.xls" hidden></label>
+      <span class="fname" id="xlsxName">не вибрано</span>
+    </div>
+    <div class="actions">
+      <button id="runBtn" disabled>Звірити</button>
+      <label><input type="checkbox" id="useLlm" checked> перевірки ШІ</label>
+      <label><input type="checkbox" id="anon"> анонімний показ</label>
+      <button id="settingsBtn" class="link">налаштування</button>
+      <button id="historyBtn" class="link">журнал (<span id="histCount">0</span>)</button>
+    </div>
+    <div id="settings" hidden>
+      <label>Адреса API <input id="baseUrl" size="34"></label>
+      <label>Модель <input id="model" size="34"></label>
+      <button id="pingBtn">Перевірити зʼєднання</button>
+      <span id="pingRes"></span>
+    </div>
+    <div id="status"></div>
+  </section>
+
+  <section id="history" hidden>
+    <h2>Журнал запусків</h2>
+    <p class="note">Зберігається лише в цьому браузері. Без назв клієнтів, номерів документів і цін.</p>
+    <div id="histTable"></div>
+    <button id="exportLog">Експорт журналу (JSONL)</button>
+    <button id="clearLog" class="link">очистити</button>
+  </section>
+
+  <section id="result" hidden>
+    <div id="banner"></div>
+    <div id="docInfo"></div>
+    <h2>Розбіжності</h2>
+    <div id="issues"></div>
+    <div id="condBox" hidden><h2>Умови із замовлення <span class="tag">ШІ</span></h2><div id="conds"></div></div>
+    <div id="namesBox" hidden><h2>Назви з однаковим EAN <span class="tag">ШІ</span></h2><div id="names"></div></div>
+    <div id="docNotes"></div>
+    <details><summary>Повна таблиця звірки</summary><div id="full"></div></details>
+    <p class="actions2"><button id="saveHtml">Зберегти звіт (HTML)</button> <button id="copyTxt">Копіювати текстом</button></p>
+    <p class="timing" id="timing"></p>
+  </section>
+</main>
+
+<script src="vendor/xlsx.mini.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

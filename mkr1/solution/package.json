@@ -1,0 +1,19 @@
+{
+  "name": "proforma-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Звірка проформи Symfonia (PDF) із замовленням клієнта (Excel) з локальною моделлю через Ollama",
+  "scripts": {
+    "check": "node cli.mjs",
+    "test": "node tests/run_tests.mjs",
+    "bundle": "node tools/make_bundle.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

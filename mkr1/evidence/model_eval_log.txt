@@ -1,0 +1,143 @@
+v2 (few-shot + підказки правила, модель вирішує все), qwen3:4b-instruct-2507-q4_K_M, 20.12.2026 22:03–22:06, 149.7 с, 3434 токени: 11/16
+1 | ні | ні | 0 | різна вага: 400g ≠ 500g
+2 | так | так | 0 | газований напій, переклад
+3 | ні | так | 0 | рослинний смак, різний сорт
+4 | так | так | 0 | STORM → STROM, друкарська помилка
+5 | не впевнений | так | 0 | відсутній вказівник газованості
+6 | так | так | 0 | смак bacon, переклад
+7 | ні | так | 0 | смак salmon, переклад
+8 | так | так | 0 | смак sour cream + onion, переклад
+9 | так | так | 0 | apple = JABŁKOWY, carbonated = GAZOWANY, PET — однакові
+10 | так | так | 0 | об'єм 2L — однаковий, PET — однаковий
+11 | ні | ні | 0 | miódowy ≠ prawdziwy, смак різний
+12 | ні | ні | 0 | jasne ≠ ciemne, смак різний
+13 | так | ні | 0 | obolon svitle — однаковий, PUSZKA = BB
+14 | ні | ні | 0 | apple ≠ gruszko, смак різний
+15 | так | ні | 0 | sour cream + onion = śmietana i ziół, Lux — однаковий
+16 | ні | ні | 0 | 125g ≠ 120g, вага різна, bacon = bekon
+v1 (без прикладу, case9 19.12.2026): 3/5 реальних EN/PL пар; хибні «ні» для Zyvchik apple 1L і 2L (модель вигадала різний обʼєм). Прогін перед тим обірвався на ліміті токенів.
+
+v3 (правила для ваги/обʼєму/упаковки й дрібних відмінностей; модель дає опис left/right і сама вирішує same), 20.12.2026 22:08–22:10, 92.3 с, 2661 токен: 12/16
+1 | правило | ні | ні |  |  | вага/обʼєм різні: 400g ≠ 500g
+2 | правило | так | так |  |  | різниця лише в кількості в картоні чи позначці K
+3 | ШІ | ні | так | sea snacks salmon | sea snacks salmon | смак різний: риба vs рибний смак
+4 | ШІ | так | так | sausage storm | sausage storm | друкарська помилка: STROM = STORM
+5 | правило | так | так |  |  | різниця лише в кількості в картоні чи позначці K
+6 | ШІ | так | так | chips bacon | chips bacon | смак: bacon = bekon
+7 | ШІ | ні | так | chips salmon creamy | chips salmon creamy | смак: salmon vs smietankowy
+8 | ШІ | так | так | chips sour cream onion | chips sour cream onion | смак: sour cream + onion = smietany i cebuli
+9 | ШІ | ні | так | apple carbonated drink | apple drink | смак різний: яблуко vs груша
+10 | ШІ | так | так | apple carbonated drink 2L | apple drink 2L | вага та смак однакові
+11 | ШІ | ні | ні | kvass bread true | kvass bread honey | смак різний: prawdziwy ≠ miody
+12 | ШІ | ні | ні | beer dark | beer light | смак різний: ciemne ≠ jasne
+13 | правило | ні | ні |  |  | упаковка різна: скло ≠ банка
+14 | ШІ | ні | ні | apple carbonated drink | pear drink | смак різін: яблуко vs груша
+15 | ШІ | так | ні | onion chips lux | onion chips lux | смак: onion + śmietań i ziół
+16 | правило | ні | ні |  |  | вага/обʼєм різні: 125g ≠ 120g
+Спостереження: у 3, 7, 9 опис left/right у моделі правильний, а вердикт same йому суперечить → v4: модель лише описує, рішення ухвалює код.
+
+v4 (модель описує пару left/right, код порівнює описи), 20.12.2026 22:12–22:14, 130.5 с, 4192 токени: 20/26 (розробка 14/16, відкладений 6/10)
+1 | розробка | правило | ні | ні
+2 | розробка | правило | так | так
+3 | розробка | ШІ | так | так | chips salmon | chips salmon
+4 | розробка | ШІ | так | так | chips pork | chips pork
+5 | розробка | правило | так | так
+6 | розробка | ШІ | так | так | chips bacon | chips bacon
+7 | розробка | ШІ | так | так | chips salmon creamy | chips salmon creamy
+8 | розробка | ШІ | так | так | chips sour cream onion | chips sour cream onion
+9 | розробка | ШІ | так | так | drink apple sparkling | drink apple sparkling
+10 | розробка | ШІ | так | так | drink apple sparkling | drink apple sparkling
+11 | розробка | ШІ | так | ні | kvass bread honey | kvass bread honey
+12 | розробка | ШІ | ні | ні | beer dark | beer light
+13 | розробка | правило | ні | ні
+14 | розробка | ШІ | ні | ні | drink apple sparkling | drink pear sparkling
+15 | розробка | ШІ | так | ні | chips sour cream onion | chips sour cream onion
+16 | розробка | правило | ні | ні
+17 | відкладений | ШІ | так | так | kvass honey bread | kvass honey bread
+18 | відкладений | ШІ | ні | ні | kvass white homemade | kvass real
+19 | відкладений | ШІ | так | так | coffee 3in1 irish cream | coffee 3in1 irish cream
+20 | відкладений | ШІ | так | ні | coffee 3in-1 caramel | coffee 3in1 caramel
+21 | відкладений | ШІ | ні | так | lemonade mojito | lemonade lemon apple
+22 | відкладений | ШІ | так | ні | lemonade apple | lemonade apple lemon
+23 | відкладений | ШІ | так | так | milk condensed skimmed boiled | milk condensed skimmed boiled
+24 | відкладений | ШІ | ні | ні | water still mineral | water sparkling mineral
+25 | відкладений | ШІ | так | так | beer obolon zhyhulivske | beer obolon zhyhulivske
+26 | відкладений | ШІ | так | ні | drink energy kiwi strawberry | drink energy kiwi strawberry
+Спостереження: у 11, 15, 20, 26 модель описала праву назву так само, як ліву (скопіювала), хоча смак інший → v5: кожну назву описувати окремо, без пари перед очима.
+
+v5 (кожну назву модель описує окремо, назви відсортовані; код порівнює описи), 20.12.2026 22:16–22:18, 127.5 с, 4185 токенів: 20/26 (розробка 11/16, відкладений 9/10)
+1 | розробка | правило | ні | ні
+2 | розробка | правило | так | так
+3 | розробка | ШІ | ні | так | snacks fish salmon | snacks salmon pink
+4 | розробка | ШІ | так | так | snack pork belly | snack pork belly
+5 | розробка | правило | так | так
+6 | розробка | ШІ | так | так | chips bacon | chips bacon
+7 | розробка | ШІ | ні | так | chips creamy salmon | chips salmon smoked
+8 | розробка | ШІ | так | так | chips sour cream onion | chips sour cream onion
+9 | розробка | ШІ | не впевнений | так | (опису немає) | drink sparkling apple
+10 | розробка | ШІ | так | так | drink sparkling apple | drink sparkling apple
+11 | розробка | ШІ | ні | ні | kvass bread authentic | kvass bread honey
+12 | розробка | ШІ | ні | ні | beer dark | beer light
+13 | розробка | правило | ні | ні
+14 | розробка | ШІ | не впевнений | ні | (опису немає) | drink sparkling pear
+15 | розробка | ШІ | так | ні | chips sour cream onion | chips sour cream onion
+16 | розробка | правило | ні | ні
+17 | відкладений | ШІ | так | так | honey bread kvass | kvass honey
+18 | відкладений | ШІ | ні | ні | homemade kvass white | kvass genuine
+19 | відкладений | ШІ | ні | так | irish cream 3in1 | coffee irish cream
+20 | відкладений | ШІ | ні | ні | caramel 3in1 | coffee milk zag
+21 | відкладений | ШІ | так | так | lemonade mojito | lemonade mojito
+22 | відкладений | ШІ | ні | ні | lemonade apple | lemonade orange and strawberry
+23 | відкладений | ШІ | так | так | milk skimmed condensed boiled | milk skimmed boiled
+24 | відкладений | ШІ | ні | ні | mineral water still | mineral water sparkling
+25 | відкладений | ШІ | так | так | beer hygulivske | beer hygulivske
+26 | відкладений | ШІ | ні | ні | energy drink kiwi strawberry | energy drink original
+Спостереження: «різні» товари v5 ловить краще (11 з 12 — з них 1 як «не впевнений»), але дає 4 хибні тривоги з 14 однакових пар; у 9 і 14 модель пропустила опис; 15 — сусідня назва в сортованому списку «підказала» хибний переклад; 3 і 19 — зайві загальні слова (fish, coffee, 3in1) в описі.
+
+v6 (як v5 + загальні слова типу товару не порівнюються, порядок назв за хешем, дозапит пропущених описів), 20.12.2026 22:20–22:23, 197.6 с, 7893 токени: 34/40 (розробка-1 14/16, розробка-2 9/10, фінальний 11/14)
+Фінальний набір (уперше): 4 з 4 різних пар упіймано; 3 хибні тривоги: 30 hazelnut/nuts, 33 kyivske/kijowskie, 39 cappuccino/capuccino.
+Розробка: 9 carbonated/sparkling (хибна тривога), 15 пропущено (ліву назву модель описала як «sour cream and herbs»), 18 пропущено (PRAWDZIWY → homemade).
+Помічено зсув: у 20 і 29 опис дістався не тій назві (у переліку з 16 назв модель переплутала номери) — вердикт випадково правильний.
+1 | розробка-1 | правило | ні | ні |  | 
+2 | розробка-1 | правило | так | так |  | 
+3 | розробка-1 | ШІ | так | так | dried fish salmon | dried fish salmon
+4 | розробка-1 | ШІ | так | так | meat jerky pork | meat jerky pork
+5 | розробка-1 | правило | так | так |  | 
+6 | розробка-1 | ШІ | так | так | chips bacon | chips bacon
+7 | розробка-1 | ШІ | так | так | chips creamy salmon | chips salmon sour cream boiled
+8 | розробка-1 | ШІ | так | так | sour cream onion chips | chips sour cream onion
+9 | розробка-1 | ШІ | ні | так | carbonated drink apple | drink sparkling apple
+10 | розробка-1 | ШІ | так | так | drink sparkling apple | drink sparkling apple
+11 | розробка-1 | ШІ | ні | ні | kvass bread genuine | kvass bread honey
+12 | розробка-1 | ШІ | ні | ні | beer dark | beer light
+13 | розробка-1 | правило | ні | ні |  | 
+14 | розробка-1 | ШІ | ні | ні | carbonated drink apple | drink sparkling pear
+15 | розробка-1 | ШІ | так | ні | chips potato sour cream and herbs | chips potato sour cream and herbs
+16 | розробка-1 | правило | ні | ні |  | 
+17 | розробка-2 | ШІ | так | так | honey bread kvass | kvass honey
+18 | розробка-2 | ШІ | так | ні | kvass white homemade | kvass homemade
+19 | розробка-2 | ШІ | так | так | coffee 3in1 irish cream | coffee irish cream
+20 | розробка-2 | ШІ | ні | ні | kvass white homemade | milk cream zag
+21 | розробка-2 | ШІ | так | так | lemonade mojito | lemonade mojito
+22 | розробка-2 | ШІ | ні | ні | lemonade apple | lemonade orange and strawberry
+23 | розробка-2 | ШІ | так | так | milk boiled skimmed condensed | milk condensed skimmed boiled
+24 | розробка-2 | ШІ | ні | ні | water still mineral | mineral water gas
+25 | розробка-2 | ШІ | так | так | beer zhyhulivske | beer zhyhulivske
+26 | розробка-2 | ШІ | ні | ні | drink energy kiwi strawberry | drink energy original
+27 | фінальний | ШІ | так | так | water still | mineral water still
+28 | фінальний | ШІ | ні | ні | water lightly sparkling | mineral water still
+29 | фінальний | ШІ | так | так | drink energy caramel | coffee caramel
+30 | фінальний | ШІ | ні | так | coffee 3in1 hazelnut | coffee nuts
+31 | фінальний | ШІ | так | так | coffee 2in1 sugar free | coffee sugar free
+32 | фінальний | ШІ | ні | ні | milk condensed sweet | milk condensed skimmed boiled
+33 | фінальний | ШІ | ні | так | beer kyivske | beer kijowskie
+34 | фінальний | ШІ | ні | ні | non-alcoholic beer | beer premium
+35 | фінальний | ШІ | так | так | lemonade apple | lemonade apple
+36 | фінальний | ШІ | так | так | energy drink kiwi strawberry | energy drink kiwi strawberry
+37 | фінальний | ШІ | так | так | kvass white homemade | kvass white homemade
+38 | фінальний | ШІ | так | так | coffee 3in1 original | coffee 200 g original
+39 | фінальний | ШІ | ні | так | coffee cappuccino | coffee capuccino
+40 | фінальний | ШІ | ні | ні | beer svitle | beer premium extra brew
+
+v7 (один запит на кожну назву, спільний початок промпту береться з кешу ~2–3 с на запит), 20.12.2026 22:25–22:28, 193.8 с, 36425 токенів: 30/40 (розробка-1 12/16, розробка-2 9/10, фінальний 9/14)
+Без сусідніх назв описи стали гіршими: carbonated/sparkling (9, 10), «chips herbs onion» для ŚMIETANY I CEBULI (8), walnut замість hazelnut (30), «coffee 2w1» (31), «beer honey» для ŻYGULIWSKIE (25). Повернувся до v6.

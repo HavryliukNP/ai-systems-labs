@@ -1,0 +1,325 @@
+{
+ "about": "Пари назв для перевірки того, як модель порівнює назви товарів. Набір «розробка-1» (16): 10 пар з однаковим EAN, але різними назвами, з реальних перевірок (серпень 2026), і 6 контрольних пар із різних товарів, складених вручну з реальних назв. Набір «розробка-2» (10) складено пізніше з інших реальних польських назв і моїх англійських назв до них. На обох наборах підбирався промпт і правило порівняння, тож їхні цифри оптимістичні. Набір «фінальний» (14) складено до запуску останньої версії так само (реальні польські назви + англійські); на ньому нічого не налаштовувалось, його прогнано один раз. same — правильна відповідь.",
+ "pairs": [
+  {
+   "id": 1,
+   "source": "реальна",
+   "order": "KAWA MACCOFFEE 400 g (16gx25) 3W1 MOCNA STRONG (20 SZT)",
+   "proforma": "KAWA MACCOFFEE 500 g (20gx25) 3W1 MOCNA STRONG (20 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 2,
+   "source": "реальна",
+   "order": "NAPOJ GAZOWANY ZYWCZYK 2L CYTRYNOWY PET (6 SZT)",
+   "proforma": "NAPÓJ GAZOWANY ŻYWCZYK 2L CYTRYNOWY PET K (6 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 3,
+   "source": "реальна",
+   "order": "SUSZONE RYBY SEA SNACKS 30g ŁOSOŚ (15 SZT)",
+   "proforma": "SUSZONE PASKI ŁOSOSIA RÓŻOWEGO SEA SNACKS 30g (15 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 4,
+   "source": "реальна",
+   "order": "WĄTRÓBKA Z DORSZA STORM 182g (10 SZT)",
+   "proforma": "WĄTRÓBKA Z DORSZA STROM 182g (10 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 5,
+   "source": "реальна",
+   "order": "SOK Z BRZOZY 1L KARPATY (6 SZT)",
+   "proforma": "SOK Z BRZOZY 1L KARPATY",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 6,
+   "source": "реальна",
+   "order": "Bacon-flavoured potato chips Lux 125g",
+   "proforma": "CHIPSY ZIEMNIACZANE LUKS 125g O SMAKU BEKONU (22 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 7,
+   "source": "реальна",
+   "order": "Ridged potato chips with creamy salmon flavor “Luks” 125g",
+   "proforma": "CHIPSY ZIEMNIACZANE LUKS 125g O SMAKU ŁOSOSIA ŚMIETANKOWEGO KARBOWANE (22 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 8,
+   "source": "реальна",
+   "order": "Sour cream & onion potato chips Lux 125g",
+   "proforma": "CHIPSY ZIEMNIACZANE LUKS 125g O SMAKU ŚMIETANY I CEBULI (22 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 9,
+   "source": "реальна",
+   "order": "Zyvchik apple carbonated drink 1L PET",
+   "proforma": "NAPÓJ GAZOWANY ŻYWCZYK 1L JABŁKOWY PET K (12 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 10,
+   "source": "реальна",
+   "order": "Zyvchik apple carbonated drink 2L PET",
+   "proforma": "NAPÓJ GAZOWANY ŻYWCZYK 2L JABŁKOWY PET K (6 SZT)",
+   "same": "так",
+   "set": "розробка-1"
+  },
+  {
+   "id": 11,
+   "source": "контрольна",
+   "order": "KWAS CHLEBOWY JARYLO 1,5L PRAWDZIWY K (6 SZT)",
+   "proforma": "KWAS CHLEBOWY JARYLO 1,5L MIODOWY K (6 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 12,
+   "source": "контрольна",
+   "order": "PIWO POWNA DIZKA CIEMNE 0,45L BB (12 SZT)",
+   "proforma": "PIWO POWNA DIŻKA JASNE 0,45L BB (12 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 13,
+   "source": "контрольна",
+   "order": "PIWO OBOLON SVITLE 0,5L BB (20 SZT)",
+   "proforma": "PIWO OBOLON SVITLE 0,5L PUSZKA K (24 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 14,
+   "source": "контрольна",
+   "order": "Zyvchik apple carbonated drink 1L PET",
+   "proforma": "NAPÓJ GAZOWANY ŻYWCZYK 1L GRUSZKOWY PET (12 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 15,
+   "source": "контрольна",
+   "order": "Sour cream & onion potato chips Lux 125g",
+   "proforma": "CHIPSY ZIEMNIACZANE LUKS 125g O SMAKU ŚMIETANY I ZIÓŁ (22 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 16,
+   "source": "контрольна",
+   "order": "Bacon-flavoured potato chips Lux 125g",
+   "proforma": "CHIPSY CHIPSTER'S BEKON 120 G (16 SZT)",
+   "same": "ні",
+   "set": "розробка-1"
+  },
+  {
+   "id": 17,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Jarylo honey bread kvass 1,5L PET",
+   "proforma": "KWAS CHLEBOWY JARYLO 1,5L MIODOWY K (6 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 18,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Jarylo white homemade kvass 1,5L",
+   "proforma": "KWAS CHLEBOWY JARYLO 1,5L PRAWDZIWY K (6 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 19,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "MacCoffee 3in1 Irish cream 360 g",
+   "proforma": "KAWA MACCOFFEE 360 g (18gx20) 3W1 O SM. IRISH CREAM (25 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 20,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "MacCoffee 3in1 caramel 360 g",
+   "proforma": "KAWA MACCOFFEE 360 g (18gx20) 3W1 O SM. MLEKA ZAG. (25 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 21,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Morshynska lemonade mojito 0,33L can",
+   "proforma": "LEMONIADA MORSHYNSKA MOJITO 0,33L PUSZKA K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 22,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Morshynska lemonade apple 0,33L can",
+   "proforma": "LEMONIADA MORSHYNSKA O SMAKU POMARAŃCZY I BRZOSKWINI 0,33L PUSZKA K (12 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 23,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Sladosvit boiled skimmed condensed milk 370 g can",
+   "proforma": "MLEKO SLADOSVIT ZAGĘSZCZONE ODTŁUSZCZONE GOTOWANE 370 GR PUSZKA (15 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 24,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Morshynska still mineral water 1,5L PET",
+   "proforma": "WODA MINERALNA MORSHYNSKA 1,5L PET GAZ. K (6 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 25,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Obolon Zhyhulivske beer 1L PET",
+   "proforma": "PIWO OBOLON ŻYGULIWSKIE 1L PET K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 26,
+   "source": "контрольна",
+   "set": "розробка-2",
+   "order": "Volya kiwi strawberry energy drink 0,33L can",
+   "proforma": "NAPÓJ ENERGETYCZNY VOLYA ORGINAL 0,33L PUSZKA K (12 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 27,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Morshynska still water 0,5L PET",
+   "proforma": "WODA MINERALNA MORSHYNSKA 0,5L PET NIEGAZ. K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 28,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Morshynska lightly sparkling water 0,5L PET",
+   "proforma": "WODA MINERALNA MORSHYNSKA 0,5L PET NIEGAZ. K (12 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 29,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "MacCoffee 3in1 caramel 360 g",
+   "proforma": "KAWA MACCOFFEE 360 g (18gx20) 3W1 O SM. KARMELU (25 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 30,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "MacCoffee 3in1 hazelnut 180 g",
+   "proforma": "KAWA MACCOFFEE 180 g (18gx10) 3W1 O SM. ORZECHÓW LASK. (15 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 31,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "MacCoffee 2in1 sugar free 120 g",
+   "proforma": "KAWA MACCOFFEE 120 g (12gx10) 2W1 BEZ CUKRU (50 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 32,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Sladosvit condensed milk 370 g can",
+   "proforma": "MLEKO SLADOSVIT ZAGĘSZCZONE ODTŁUSZCZONE GOTOWANE 370 GR PUSZKA (15 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 33,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Obolon Kyivske beer 0,6L PET",
+   "proforma": "PIWO OBOLON KIJOWSKIE 0,6L PET K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 34,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Obolon non-alcoholic beer 0,5L can",
+   "proforma": "PIWO OBOLON PREMIUM 0,5L PUSZKA K (24 SZT)",
+   "same": "ні"
+  },
+  {
+   "id": 35,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Morshynska lemonade apple 0,33L can",
+   "proforma": "LEMONIADA MORSHYNSKA O SMAKU JABŁKOWYM 0,33L PUSZKA K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 36,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Volya kiwi strawberry energy drink 0,33L can",
+   "proforma": "NAPÓJ ENERGETYCZNY VOLYA KIWI - TRUSKAWKA 0,33L PUSZKA K (12 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 37,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Jarylo white homemade kvass 1,5L",
+   "proforma": "KWAS CHLEBOWY JARYLO 1,5L BIAŁY DOMOWY K (6 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 38,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "MacCoffee 3in1 original 200 g",
+   "proforma": "KAWA MACCOFFEE 200 g (20gx10) 3W1 ORIGINAL (25 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 39,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "MacCoffee cappuccino 250 g",
+   "proforma": "KAWA MACCOFFEE 250 g CAPPUCCINO DI TORRINO (20 SZT)",
+   "same": "так"
+  },
+  {
+   "id": 40,
+   "source": "контрольна",
+   "set": "фінальний",
+   "order": "Obolon Svitle beer 1,1L PET",
+   "proforma": "PIWO OBOLON PREMIUM EXTRA BREW 1,1L PET K (12 SZT)",
+   "same": "ні"
+  }
+ ]
+}

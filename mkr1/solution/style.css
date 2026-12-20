@@ -1,0 +1,40 @@
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #222; margin: 0; background: #fff; }
+header { padding: 14px 24px 6px; border-bottom: 1px solid #ccc; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 18px 0 6px; }
+.sub, .note { color: #555; margin: 0 0 6px; }
+main { padding: 10px 24px 30px; max-width: 1180px; }
+.file { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.lbl { width: 140px; }
+.btn, button { font: inherit; padding: 4px 12px; border: 1px solid #888; background: #f3f3f3; border-radius: 3px; cursor: pointer; }
+.btn:hover, button:hover:not(:disabled) { background: #e6e6e6; }
+button:disabled { color: #999; cursor: default; }
+button.link { border: none; background: none; color: #1a55a6; text-decoration: underline; padding: 0 4px; }
+.fname { color: #333; }
+.actions { display: flex; align-items: center; gap: 14px; margin: 10px 0 4px; flex-wrap: wrap; }
+#runBtn { font-weight: 600; padding: 5px 22px; }
+#settings { margin: 6px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+#settings[hidden], #history[hidden], #result[hidden], #condBox[hidden], #namesBox[hidden] { display: none; }
+#status { min-height: 20px; margin: 6px 0; color: #444; }
+#status.err { color: #b00020; }
+#banner { padding: 10px 14px; margin: 12px 0 8px; border: 1px solid; font-size: 16px; }
+#banner.bad { background: #fdecec; border-color: #d9a3a3; }
+#banner.good { background: #eaf6ea; border-color: #9cc79c; }
+#banner .small { font-size: 13px; color: #444; margin-top: 4px; }
+#docInfo { color: #333; margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 8px; }
+th, td { border: 1px solid #ccc; padding: 3px 6px; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; font-weight: 600; }
+td.num { text-align: right; white-space: nowrap; }
+td.ean { font-family: Consolas, monospace; font-size: 12px; white-space: nowrap; }
+tr.err td { background: #fff3f3; }
+tr.warn td { background: #fffbea; }
+.sev-error { color: #b00020; font-weight: 600; }
+.sev-warn { color: #8a5a00; }
+.ok { color: #2e7d32; }
+.tag { font-size: 11px; font-weight: 600; background: #e8e0f5; color: #4a2c8a; padding: 1px 5px; border-radius: 3px; vertical-align: middle; }
+.muted { color: #777; }
+details { margin: 14px 0; }
+summary { cursor: pointer; font-weight: 600; }
+.timing { color: #666; font-size: 12px; }
+.actions2 { margin-top: 12px; }
